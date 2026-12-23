@@ -13,6 +13,28 @@ using ASimpleRoguelike.Map;
 using ASimpleRoguelike.Dialogue;
 
 namespace ASimpleRoguelike {
+    public enum SlotID {
+        HEAD,
+        NECK,
+        CHEST,
+        SHOULDER,
+        UPPER_ARM,
+        ELBOW,
+        FOREARM,
+        HAND,
+        FINGER,
+        BACK,
+        STOMACH,
+        WAIST,
+        ABDOMEN,
+        HIP,
+        UPPER_LEG,
+        KNEE,
+        LOWER_LEG,
+        FOOT,
+        TOE
+    }
+
     public class GlobalGameData : MonoBehaviour {
         public static ItemData item;
         public static Image spriteRenderer;
@@ -33,46 +55,50 @@ namespace ASimpleRoguelike {
         public static List<string> pauseReasons = new();
 
         #region Items
-        public static ItemData headSlot;
-        public static ItemData neckSlot;
-        public static ItemData chestSlot;
-        public static ItemData shoulderSlot;
-        public static ItemData upperArmSlot;
-        public static ItemData elbowSlot;
-        public static ItemData forearmSlot;
-        public static ItemData handSlot;
-        public static ItemData fingerSlot;
-        public static ItemData backSlot;
-        public static ItemData stomachSlot;
-        public static ItemData waistSlot;
-        public static ItemData abdomenSlot;
-        public static ItemData hipSlot;
-        public static ItemData upperLegSlot;
-        public static ItemData kneeSlot;
-        public static ItemData lowerLegSlot;
-        public static ItemData footSlot;
-        public static ItemData toeSlot;
+        public static Dictionary<SlotID, ItemData> slots = new() {
+            {SlotID.HEAD, null},
+            {SlotID.NECK, null},
+            {SlotID.CHEST, null},
+            {SlotID.SHOULDER, null},
+            {SlotID.UPPER_ARM, null},
+            {SlotID.ELBOW, null},
+            {SlotID.FOREARM, null},
+            {SlotID.HAND, null},
+            {SlotID.FINGER, null},
+            {SlotID.BACK, null},
+            {SlotID.STOMACH, null},
+            {SlotID.WAIST, null},
+            {SlotID.ABDOMEN, null},
+            {SlotID.HIP, null},
+            {SlotID.UPPER_LEG, null},
+            {SlotID.KNEE, null},
+            {SlotID.LOWER_LEG, null},
+            {SlotID.FOOT, null},
+            {SlotID.TOE, null},
+        };
+
+        public static ItemData headSlot {get{return slots[SlotID.HEAD];} set{slots[SlotID.HEAD] = value;}}
+        public static ItemData neckSlot {get{return slots[SlotID.NECK];} set{slots[SlotID.NECK] = value;}}
+        public static ItemData chestSlot {get{return slots[SlotID.CHEST];} set{slots[SlotID.CHEST] = value;}}
+        public static ItemData shoulderSlot {get{return slots[SlotID.SHOULDER];} set{slots[SlotID.SHOULDER] = value;}}
+        public static ItemData upperArmSlot {get{return slots[SlotID.UPPER_ARM];} set{slots[SlotID.UPPER_ARM] = value;}}
+        public static ItemData elbowSlot {get{return slots[SlotID.ELBOW];} set{slots[SlotID.ELBOW] = value;}}
+        public static ItemData forearmSlot {get{return slots[SlotID.FOREARM];} set{slots[SlotID.FOREARM] = value;}}
+        public static ItemData handSlot {get{return slots[SlotID.HAND];} set{slots[SlotID.HAND] = value;}}
+        public static ItemData fingerSlot {get{return slots[SlotID.FINGER];} set{slots[SlotID.FINGER] = value;}}
+        public static ItemData backSlot {get{return slots[SlotID.BACK];} set{slots[SlotID.BACK] = value;}}
+        public static ItemData stomachSlot {get{return slots[SlotID.STOMACH];} set{slots[SlotID.STOMACH] = value;}}
+        public static ItemData waistSlot {get{return slots[SlotID.WAIST];} set{slots[SlotID.WAIST] = value;}}
+        public static ItemData abdomenSlot {get{return slots[SlotID.ABDOMEN];} set{slots[SlotID.ABDOMEN] = value;}}
+        public static ItemData hipSlot {get{return slots[SlotID.HIP];} set{slots[SlotID.HIP] = value;}}
+        public static ItemData upperLegSlot {get{return slots[SlotID.UPPER_LEG];} set{slots[SlotID.UPPER_LEG] = value;}}
+        public static ItemData kneeSlot {get{return slots[SlotID.KNEE];} set{slots[SlotID.KNEE] = value;}}
+        public static ItemData lowerLegSlot {get{return slots[SlotID.LOWER_LEG];} set{slots[SlotID.LOWER_LEG] = value;}}
+        public static ItemData footSlot {get{return slots[SlotID.FOOT];} set{slots[SlotID.FOOT] = value;}}
+        public static ItemData toeSlot {get{return slots[SlotID.TOE];} set{slots[SlotID.TOE] = value;}}
 
         public static bool HasItem(ItemData item) {
-            return item == headSlot || 
-                item == neckSlot || 
-                item == chestSlot || 
-                item == shoulderSlot || 
-                item == upperArmSlot || 
-                item == elbowSlot || 
-                item == forearmSlot || 
-                item == handSlot || 
-                item == fingerSlot || 
-                item == backSlot || 
-                item == stomachSlot || 
-                item == waistSlot || 
-                item == abdomenSlot || 
-                item == hipSlot || 
-                item == upperLegSlot || 
-                item == kneeSlot || 
-                item == lowerLegSlot || 
-                item == footSlot || 
-                item == toeSlot;
+            return slots.ContainsValue(item);
         }
         #endregion
 
@@ -329,25 +355,10 @@ namespace ASimpleRoguelike {
                     footSlot
                     toeSlot*/
 
-                    GlobalGameData.headSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.neckSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.chestSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.shoulderSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.upperArmSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.elbowSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.forearmSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.handSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.fingerSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.backSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.stomachSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.waistSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.abdomenSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.hipSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.upperLegSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.kneeSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.lowerLegSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.footSlot = Item.items.GetSafe(reader.ReadInt32(), null);
-                    GlobalGameData.toeSlot = Item.items.GetSafe(reader.ReadInt32(), null);
+                    foreach (SlotID I_slot in Enum.GetValues(typeof(SlotID))) {
+                        GlobalGameData.slots[I_slot] = Item.items.GetSafe(reader.ReadInt32(), null);
+                    }
+                    
                     EquinoxHandler.currentEquinox = reader.ReadInt32();
                     #endregion
                 }
