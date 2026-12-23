@@ -2,10 +2,11 @@
 /.vscode
 /Library
 /Logs
-/Packages
-/ProjectSettings
 /Temp
+/obj
 /UserSettings
 NaughtyAttributes
 ~UnityDirMonSyncFile~*
 Unity.VisualScripting.Generated
+*.csproj
+*.sln

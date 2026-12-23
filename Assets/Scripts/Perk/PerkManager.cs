@@ -265,14 +265,14 @@ namespace ASimpleRoguelike.Perk {
 
                                     foreach (Collider col in Physics.OverlapSphere(player.transform.position, radius)) {
                                         if (col.TryGetComponent<Enemy>(out var enemy)) {
-                                            enemy.DirectDamage(damage);
+                                            enemy.DirectDamage(-damage);
                                         }
                                     }
                                     break;
                                 case UpdateType.Custom:
                                     switch (times[i].perkName) {
                                         case "Chain Lightning":
-                                            Instantiate(lightningBolt, player.transform.position, new Quaternion()).GetComponent<ChainDamage>().Init(null, 2 + 1 * (perk.level - 1), 7.5f + 0.5f * (perk.level - 1), -(15 + 5 * (perk.level - 1)));
+                                            Instantiate(lightningBolt, player.transform.position, Quaternion.identity).GetComponent<ChainDamage>().Init(null, 2 + 1 * (perk.level - 1), 7.5f + 0.5f * (perk.level - 1), -(15 + 5 * (perk.level - 1)));
                                             break;
                                         case "Bone Shield":
                                             if (spawnedRotating[1].spawnedRotating.Count < (2 + perk.level)) {

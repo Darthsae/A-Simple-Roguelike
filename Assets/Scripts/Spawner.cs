@@ -56,7 +56,13 @@ namespace ASimpleRoguelike {
             if (GlobalGameData.isPaused || !spawning) return;
             
             if (timeSinceLastSpawn < 0f) {
-                GameObject spawned = Instantiate(GetSpawnable(), transform.position + (Vector3)InArea(spawnRange), Quaternion.identity);
+                GameObject toSpawn = GetSpawnable();
+                if (toSpawn == null) {
+                    Logger.LogError("Null spawnable.");
+                    return;
+                }
+                
+                GameObject spawned = Instantiate(toSpawn, transform.position + (Vector3)InArea(spawnRange), Quaternion.identity);
                 spawned.transform.parent = null;
                 spawned.transform.position = transform.position + (Vector3)InArea(spawnRange);
                 timeSinceLastSpawn = spawnRate;

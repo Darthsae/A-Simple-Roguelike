@@ -35,18 +35,10 @@ namespace ASimpleRoguelike.Entity {
         }
 
         public virtual void UpdateAI() {
-            List<int> toNuke = new();
-
-            for (int i = 0; i < effects.Count; ++i) {
+            for (int i = effects.Count - 1; i >= 0 ; --i) {
                 if (effects[i].Update(Time.deltaTime, this)) {
-                    toNuke.Add(i);
+                    effects.RemoveAt(i);
                 }
-            }
-
-            toNuke.Reverse();
-
-            for (int i = 0; i < toNuke.Count; ++i) {
-                effects.RemoveAt(toNuke[i]);
             }
         }
 
@@ -67,6 +59,11 @@ namespace ASimpleRoguelike.Entity {
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="amount">The amount of damage to do, note, this should be negative to deal actual damage.</param>
+        /// <param name="ignoreInvulnerability">Whether or not to ignore invulnerability</param>
         public void DirectDamage(int amount, bool ignoreInvulnerability = false) {
             if (!ignoreInvulnerability && Time.time < nextInvulnerabilityTime) {
                 return;

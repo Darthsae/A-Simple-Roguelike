@@ -23,7 +23,7 @@ namespace ASimpleRoguelike.Dialogue {
         public CursorLockMode cacheMouseLocked;
         public bool inside = false;
 
-        void Start() {
+        void Awake() {
             Instance = this;
         }
 

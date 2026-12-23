@@ -86,6 +86,7 @@ namespace ASimpleRoguelike.Entity.Bosses {
             type = LichType.Aserik;
 
             health.SetMaxHealth(LichMaxHealth(type));
+            // TODO: Figure out why I commented this out?
             //health.OnHealthZero += Die;
 
             damageCircle.SetActive(false);

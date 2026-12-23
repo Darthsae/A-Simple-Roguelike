@@ -113,7 +113,7 @@ namespace ASimpleRoguelike.Entity.Bosses {
         public void Follow() {
             if (player == null) return;
 
-            time += 0.05f;
+            time += 0.05f * Time.deltaTime;
 
             Vector3 targetPos = player.position + new Vector3(MathF.Cos(time / 25f), MathF.Sin(time / 25f)) * 8.5f  + new Vector3(MathF.Cos(time / 15f), MathF.Sin(time / 15f)) * 2.5f;
 

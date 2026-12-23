@@ -15,6 +15,7 @@ namespace ASimpleRoguelike {
         private float laserTimer = 0;
         public GameObject laserGameObject;
         public GameObject laserDetector;
+        private Collider2D m_laserDetectorCollider;
         public AudioSource laserSound;
         public AudioSource laserChargeSound;
         public ParticleSystem laserParticles;
@@ -29,6 +30,7 @@ namespace ASimpleRoguelike {
         void Awake() {
             entity = GetComponent<Enemy>();
             globalGameData = FindFirstObjectByType<GlobalGameData>();
+            m_laserDetectorCollider = laserDetector.GetComponent<Collider2D>();
         }
 
         public void Update() {
@@ -69,7 +71,7 @@ namespace ASimpleRoguelike {
                     
                     entity.RemoveMovementBlocker("UsingLaser" + identifier);
                 }
-            } else if (laserDetector.GetComponent<BoxCollider2D>().IsTouching(globalGameData.player.GetComponent<Collider2D>())) {
+            } else if (m_laserDetectorCollider.IsTouching(globalGameData.player.GetComponent<Collider2D>())) {
                 chargingLaser = true;
                 laserTimer = laserCharge;
                 laserChargeSound.Play();

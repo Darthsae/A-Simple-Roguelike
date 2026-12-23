@@ -1,0 +1,16 @@
+{
+    "FormattingOptions": {
+        "NewLineForElse": false,
+        "NewLinesForBracesInMethods": false,
+        "NewLinesForBracesInControlBlocks": false,
+        "NewLinesForBracesInTypes": false,
+        "NewLineForMembersInAnonymousTypes": false,
+        "NewLinesForBracesInAccessors": false,
+        "NewLineForMembersInObjectInit": false,
+        "NewLinesForBracesInAnonymousMethods": false,
+        "NewLinesForBracesInAnonymousTypes": false,
+        "NewLinesForBracesInLambdaExpressionBody": false,
+        "NewLinesForBracesInObjectCollectionArrayInitializers": false,
+        "NewLinesForBracesInProperties": false
+    }
+}

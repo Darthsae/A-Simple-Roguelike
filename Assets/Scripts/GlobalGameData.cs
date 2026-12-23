@@ -157,7 +157,7 @@ namespace ASimpleRoguelike {
 
         public static void NewData() {
             #region Equinoxes
-            unlockedEquinox = true;
+            unlockedEquinox = false;
             unlockedEquinoxes = new bool[Equinox.Equinox.EquinoxCount];
 
             for (int i = 0; i < unlockedEquinoxes.Length; i++) {
@@ -166,7 +166,7 @@ namespace ASimpleRoguelike {
             #endregion
 
             #region Items
-            unlockedItem = true;
+            unlockedItem = false;
             unlockedItems = new bool[Item.ItemCount];
 
             for (int i = 0; i < unlockedItems.Length; i++) {
@@ -199,13 +199,13 @@ namespace ASimpleRoguelike {
         public static void LoadData() {
             #region Equinoxes
             for (int i = 0; i < unlockedEquinoxes.Length; i++) {
-                unlockedEquinoxes[i] = true;
+                unlockedEquinoxes[i] = false;
             }
             #endregion
 
             #region Items
             for (int i = 0; i < unlockedItems.Length; i++) {
-                unlockedItems[i] = true;
+                unlockedItems[i] = false;
                 //Debug.Log($"Locked item: {Item.items[i].name}");
             }
             #endregion
@@ -300,7 +300,7 @@ namespace ASimpleRoguelike {
                     for (int i = 0; i < GlobalGameData.audioMixerVolumes.Length; i++) {
                         if (GlobalGameData.audioMixerVolumes[i] == 0) {
                             GlobalGameData.audioMixer.SetFloat(GlobalGameData.audioMixerGroups[i], -100);
-                            return;
+                            continue;
                         }
                         
                         GlobalGameData.audioMixer.SetFloat(GlobalGameData.audioMixerGroups[i], Mathf.Log10(GlobalGameData.audioMixerVolumes[i]) * 20);
@@ -556,7 +556,7 @@ namespace ASimpleRoguelike {
 
     public static class ListExtensions {
         public static T GetSafe<T>(this List<T> list, int index, T defaultReturn) {
-            return list.Count >= index || index < 0 ? defaultReturn : list[index];
+            return list.Count <= index || index < 0 ? defaultReturn : list[index];
         }
     }
 

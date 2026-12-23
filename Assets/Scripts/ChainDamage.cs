@@ -55,7 +55,7 @@ namespace ASimpleRoguelike {
                                     //Debug.Log("Instantiating: " + remainingBounces);
                                     //Debug.Log("Damage: " + damage);
                                     //Debug.Log("This: " + this);
-                                    ChainDamage chainDamage = Instantiate(summon, enemy.transform.position, new Quaternion()).GetComponent<ChainDamage>();
+                                    ChainDamage chainDamage = Instantiate(summon, enemy.transform.position, Quaternion.identity).GetComponent<ChainDamage>();
                                     //Debug.Log(chainDamage);
                                     chainDamage.Init(this, remainingBounces, 0, damage);
                                 }
