@@ -106,7 +106,7 @@ namespace ASimpleRoguelike {
                                             DestroyAfter destroyAfter = thrall.GetComponent<DestroyAfter>();
                                             destroyAfter.time = 10 + 3 * (perk.level - 1);
                                             minion.health.OnHealthZero += () => { 
-                                                foreach (Collider collider in Physics.OverlapSphere(thrall.transform.position, 5f)) {
+                                                foreach (Collider2D collider in Physics2D.OverlapCircleAll(thrall.transform.position, 5f)) {
                                                     if (collider.gameObject.TryGetComponent<Enemy>(out var enemy)) {
                                                         enemy.DirectDamage(-10);
                                                     }

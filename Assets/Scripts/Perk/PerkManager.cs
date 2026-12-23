@@ -263,7 +263,7 @@ namespace ASimpleRoguelike.Perk {
                                         _ => 0
                                     };
 
-                                    foreach (Collider col in Physics.OverlapSphere(player.transform.position, radius)) {
+                                    foreach (Collider2D col in Physics2D.OverlapCircleAll(player.transform.position, radius)) {
                                         if (col.TryGetComponent<Enemy>(out var enemy)) {
                                             enemy.DirectDamage(-damage);
                                         }
